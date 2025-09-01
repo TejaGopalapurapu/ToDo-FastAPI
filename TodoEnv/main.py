@@ -58,7 +58,6 @@ def read_admin_data(current_user=Depends(get_current_user)):
         return {"msg": "Welcome Admin!"}
     raise HTTPException(status_code=403, detail="Not enough permissions")
     
-
 @app.post("/tasks/", response_model=schemas.TaskOut)
 def create_task(task: schemas.TaskCreate, db: Session = Depends(get_db)):
     return crud.create_task(db, task)
